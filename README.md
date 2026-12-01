@@ -1,5 +1,7 @@
 # AI Trip Planner Agent
 
+[![CI](https://github.com/abhayraj-ai/ai-trip-planner-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/abhayraj-ai/ai-trip-planner-agent/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial-orange.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-2ea44f.svg)](https://ai-trip-concierge-agent.vercel.app)
+
 A production-oriented monorepo for a tool-first, source-backed AI travel concierge. The MVP runs locally with mock providers, while the backend architecture is ready for real flight, hotel, places, routing, events, weather, and currency APIs.
 
 ## Live Deployment
@@ -104,3 +106,15 @@ cd apps/api && uv run pytest
 - Redis: Upstash Redis, Azure Cache for Redis, or managed Redis
 
 See `docs/DEPLOYMENT.md` for details.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the pull request workflow, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community guidelines.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+PolyForm Noncommercial 1.0.0. See [LICENSE](LICENSE).

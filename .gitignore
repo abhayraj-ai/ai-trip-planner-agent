@@ -20,3 +20,6 @@ apps/api/alembic/versions/*.py
 !.gitkeep
 
 .turbo/
+
+# Added by repository standards
+.venv/

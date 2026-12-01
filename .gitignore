@@ -18,3 +18,5 @@ coverage/
 *.tsbuildinfo
 apps/api/alembic/versions/*.py
 !.gitkeep
+
+.turbo/

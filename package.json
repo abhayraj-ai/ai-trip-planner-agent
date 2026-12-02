@@ -11,7 +11,9 @@
     "build": "turbo build",
     "lint": "turbo lint",
     "test": "turbo test",
-    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,css}\""
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,css}\"",
+    "capability:sync": "node scripts/capability.mjs sync --server-dir apps/web/src/capability",
+    "capability:check": "node scripts/capability.mjs check --server-dir apps/web/src/capability"
   },
   "overrides": {
     "postcss": "8.5.14",
@@ -25,6 +27,8 @@
     }
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "prettier": "^3.4.2",
     "turbo": "^2.3.3"
   }

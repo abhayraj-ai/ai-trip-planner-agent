@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/abhayraj-ai/agent-hub/main/schema/evals.schema.json",
+  "cases": [
+    {
+      "id": "plans-a-three-day-trip",
+      "tool": "plan_trip",
+      "arguments": { "query": "Plan 3 relaxed days in Delhi for two people who love food", "duration_days": 3, "traveler_count": 2 },
+      "expect": { "textIncludes": ["trip_", "Day 1", "estimated total"], "maxMs": 55000 }
+    },
+    {
+      "id": "unknown-trip-is-reported",
+      "tool": "get_trip",
+      "arguments": { "trip_id": "trip_doesnotexist" },
+      "expect": { "isError": true, "textIncludes": ["not found"], "maxMs": 15000 }
+    },
+    {
+      "id": "refine-unknown-trip-is-reported",
+      "tool": "refine_trip",
+      "arguments": { "trip_id": "trip_doesnotexist", "instruction": "Make it cheaper" },
+      "expect": { "isError": true, "textIncludes": ["not found"], "maxMs": 15000 }
+    }
+  ]
+}

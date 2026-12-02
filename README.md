@@ -98,6 +98,25 @@ pnpm test
 cd apps/api && uv run pytest
 ```
 
+## Use as an agent-hub capability
+
+The web app is also an MCP server, so [agent-hub](https://github.com/abhayraj-ai/agent-hub) and any MCP client can plan trips as a tool. It follows the [capability template](https://github.com/abhayraj-ai/agent-capability-template).
+
+| Tool | What it does |
+|---|---|
+| `plan_trip` | Plans a trip from a request and preferences; returns a trip id, itinerary options and estimated totals, or follow-up questions |
+| `get_trip` | Fetches a planned trip by id |
+| `refine_trip` | Changes a plan from one plain-language instruction |
+
+- **Endpoint:** `POST /api/mcp` on the frontend deployment (Streamable HTTP, stateless) with `Authorization: Bearer <token>`. It calls the FastAPI service at `TRIP_API_URL`. Set the accepted tokens in `CAPABILITY_TOKENS`; the endpoint refuses every request while it is empty.
+- **Contract:** [`capability.json`](capability.json) declares the tools; [`skills/trip-planning/SKILL.md`](skills/trip-planning/SKILL.md) tells an agent how to use them, including that prices come from mock providers; [`evals/cases.json`](evals/cases.json) holds the checks the hub runs against a deployment.
+- **Health:** `GET /api/health` reports whether the configuration is set, never its values.
+
+```bash
+npm test                  # includes the MCP contract, tool and auth tests
+npm run capability:check  # validates capability.json and evals against the hub schema
+```
+
 ## Deployment
 
 - Frontend: Vercel project `ai-trip-planner-agent-frontend`, rooted at `apps/web`
